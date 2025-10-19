@@ -1,0 +1,317 @@
+/* ------------------------------------------------ ALLE SIDERNE ----------------------------------------------- */
+/* ------------------------- MENU ------------------------- */
+@media (max-width: 768px) {
+  .menu {
+    padding: 15px;
+    font-family: Alegreya, serif;
+  }
+  .logo-icon {
+    width: 70px;
+    height: 70px;
+  }
+  /* ------------------------- BANNER ------------------------- */
+  .banner img {
+    width: 100%;
+    height: auto;
+  }
+  /* ------------------------- FOOTER ------------------------- */
+  .footer {
+    display: flex; /* --- sætter text "boksene" på en række --- */
+    flex-direction: row; /* --- sørger for det er ved siden af hinanden --- */
+    padding: 15px;
+  }
+  .footer-text h5 {
+    font-size: 0.7rem;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .footer-text li {
+    margin-bottom: 5px;
+    font-size: 0.5rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* ------------------------------------------------ SIDE 1 - FORSIDE ----------------------------------------------- */
+  /* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+
+  .sektion_1 {
+    flex-direction: column; /* --- cirkelen og texten under kommer til at være i en lodret  linje (under hindanden) --- */
+    align-items: center;
+    padding: 100px; /* --- hvor tæt cirklen kommer op til banner --- */
+  }
+  .bruger {
+    width: 300px; /* --- cirklens bredde --- */
+    height: 300px; /* --- cirklens højde --- */
+  }
+  .sektion_1 .bruger-text1,
+  .sektion_1 .bruger-text2 {
+    font-size: 0.85rem;
+    max-width: 220px; /* --- det giver en maximun bredde på texten --- */
+  }
+
+  .brugerbokse button {
+    font-size: 0.8rem;
+    padding: 15px 30px; /* --- 15 gør længere (lodret) og 30 gør breddere (vandret) */
+  }
+
+  .tekst-container {
+    margin-top: 20px;
+    margin-left: auto; /* --- centrerer ting inden i boksen/sektionen --- */
+    text-align: center; /* --- centrerer indholdet --- */
+  }
+
+  .tekst-container h1 {
+    font-size: 1.1rem;
+    margin: 0 0 8px 0;
+  }
+
+  .tekst-container h3 {
+    font-size: 0.9rem;
+    margin: 0 0 12px 0;
+  }
+
+  .tekst-container p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  /* ------------------------------------------------ SEKTION 2 ----------------------------------------------- */
+  .sektion_2 {
+    display: grid; /* --- sætter billederne på række ved siden af hinanden --- */
+    grid-template-columns: repeat(3, 1fr); /* --- 3 billeder på en række --- */
+    margin-top: -90px;
+  }
+
+  .sektion_2 img {
+    width: 139px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid #adc178;
+    border-radius: 6px;
+  }
+  .sektion_2 img[alt="3 babyer leger sammen"] {
+    display: none; /* --- gør så dette billede ikke vises på mobilesite - da de ville stå alene og se dumt ud --- */
+  }
+  /* ------------------------------------------------ SEKTION 3 ----------------------------------------------- */
+  .sektion_3 {
+    flex-direction: column; /* --- gør at svg og tekst er lodret ned af --- */
+    align-items: center;
+  }
+  .logo-container {
+    margin-bottom: 20px;
+  }
+
+  .text-container {
+    max-width: 350px; /* --- det giver en maximun bredde på texten --- */
+    font-size: 1rem;
+    margin-top: -250px;
+  }
+
+  /* ------------------------------------------------ SEKTION 4 ----------------------------------------------- */
+  .sektion_4 {
+    margin: 20px auto 0 auto; /* --- centeret hele boksen i midten --- */
+    padding-bottom: 20px;
+    max-width: 350px; /* --- boksens størrelse --- */
+  }
+  .sektion_4 h2 {
+    font-size: 1.5rem;
+  }
+
+  .billede-grid,
+  .kategori-grid {
+    grid-template-columns: 1fr; /* --- 1 billede per række og så ligger de under hianden --- */
+    gap: 10px; /* --- mellemrummet mellem billederne --- */
+    max-width: 300px; /* --- billedernes størrelse --- */
+    margin: 0 auto; /* centrerer billederne i midten --- */
+  }
+
+  .billede-grid img,
+  .kategori-grid img {
+    width: 100%; /* --- så billedet fylder hele den satte billede størrelse --- */
+    border-radius: 6px;
+  }
+
+  /* ------------------------------------------------ SEKTION 5 ----------------------------------------------- */
+  .sektion_5 p,
+  .sektion_5 ul {
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  /* ------------------------------------------------ SEKTION 6 ----------------------------------------------- */
+  .sektion_6 {
+    margin: 20px auto 0 auto; /* --- centeret hele boksen i midten --- */
+    padding-bottom: 20px;
+    max-width: 350px; /* --- boksens størrelse --- */
+    border-radius: 6px;
+  }
+  .sektion_6 h2 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  /* ------------------------------------------------ SIDE 2 - BEGIVENHEDSSIDE ----------------------------------------------- */
+  /* ------------------------------------------------ ØVERST ----------------------------------------------- */
+  .side2-h1 {
+    font-size: 1.8rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+
+  .side2-p {
+    font-size: 1rem;
+    line-height: 1.4;
+    max-width: 95%;
+    margin-bottom: 30px;
+  }
+
+  /* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+  .sektion_2-1 {
+    flex-direction: column; /* stables lodret */
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .knap-boks {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    width: 80%; /* fylder næsten hele bredden */
+    text-align: center;
+  }
+  /* ------------------------------------------------ Kategori boks  ----------------------------------------------- */
+  .kategori {
+    margin: 0 0 30px 0;
+  }
+  .kategori-boks {
+    padding: 12px 25px;
+    font-size: 1rem;
+    width: 60%;
+    text-align: center;
+    margin: 0 auto 30px auto;
+  }
+
+  /* ------------------------------------------------ SEKTION 2 - Begivenheds bokse ----------------------------------------------- */
+
+  .begivenhed-boks_lys,
+  .begivenhed-boks_dark {
+    flex-direction: column; /* --- lodret bliver tingene ---*/
+    padding: 20px;
+    gap: 15px;
+    max-width: 95%;
+    margin: 20px auto;
+    text-align: center;
+    margin: 20px auto 0 auto; /* --- centeret hele boksen i midten --- */
+    padding-bottom: 20px;
+    max-width: 350px; /* --- boksens størrelse --- */
+  }
+
+  .tekst-side {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .tekst-side h2 {
+    font-size: 1.5rem;
+  }
+
+  .tekst-side p {
+    font-size: 0.95rem;
+  }
+
+  .lille-boks_lys,
+  .lille-boks_dark,
+  .lille-knap_lys,
+  .lille-knap_dark {
+    font-size: 0.9rem;
+    padding: 10px 18px;
+  }
+
+  .billede-side img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+    display: block; /* --- centret billedet --- */
+  }
+  /* ------------------------------------------------ SIDE 3 - YOGA ----------------------------------------------- */
+  /* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+  .sektion_3_1 {
+    flex-direction: column; /* --- gør svg og texten lodret --- */
+    padding: 20px;
+    gap: 20px;
+    align-items: center;
+  }
+  .yoga-billede img {
+    width: 300px;
+    height: auto; /* --- så min svg bevarer dens originale størrlese --- */
+  }
+
+  /* ------------------------------------------------ Info boks ----------------------------------------------- */
+  .info-boks {
+    padding: 15px 20px;
+    font-size: 1rem;
+    margin: -30px auto 40px auto;
+    max-width: 350px;
+  }
+  .info-boks {
+    padding: 15px 20px;
+    font-size: 1rem;
+    margin: -30px auto 40px auto;
+    max-width: 350px;
+  }
+  .info-boks p {
+    font-size: 1rem;
+  }
+
+  .info-boks + h2 {
+    font-size: 1.2rem;
+    margin: -10px 0 30px 0;
+  }
+
+  /* ------------------------------------------------ SEKTION 2 ----------------------------------------------- */
+  .sektion_3_2 {
+    flex-direction: column;
+    padding: 0 20px;
+    gap: 20px;
+    max-width: 350px;
+  }
+
+  .left-box h3,
+  .right-box h3 {
+    font-size: 1.2rem;
+  }
+
+  .left-box ul li,
+  .right-box ul li {
+    font-size: 0.95rem;
+  }
+
+  /* ------------- chat ------------- */
+
+  .chat h3 {
+    font-size: 1.2rem;
+  }
+
+  .chat p {
+    font-size: 0.95rem;
+  }
+
+  .chat-knapper {
+    flex-direction: column;
+    gap: 15px;
+    margin: -10px auto 40px auto;
+    width: 80%;
+  }
+
+  .chat-knapper button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+  }
+  /* ------------- Hvorfor yoga ------------- */
+  /* --- genbruger for info boks --- */
+  /* ------------------------------------------------ SEKTION 3 ----------------------------------------------- */
+  /* --- genbruger for forside sektion 4 --- */
+}

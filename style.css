@@ -1,0 +1,749 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Alegreya, serif;
+  background: #fffce2;
+}
+/* ------------------------------------------------ ALLE SIDERNE ----------------------------------------------- */
+/* ------------------------------------------------ MENU ----------------------------------------------- */
+.menu {
+  display: flex; /* --- det gør at tingene inde i menuen står pænt på en række og gør det nemt at flytte og justere --- */
+  align-items: center; /* --- centrerer menuen lodret --- */
+  justify-content: space-between; /* --- det giver plads i mellem tingene i menuen --- */
+  background: #5e7e4d;
+  padding: 25px 20px; /* --- menuens størrelse: den første er hvor tyk og den anden justere hvor langt ind mod midten de yderste ikoner kommer --- */
+  position: relative; /* --- man kan flytte ting inde i menuen uden at ændre på hvor den står --- */
+  box-shadow: 0 1px 4px #fffce2;
+}
+/* ------ logo ------ */
+.midten {
+  position: absolute; /* --- det gør at iconet kan sættes lige hvor man vil have det, uden at ændre andre ting --- */
+  left: 50%; /* --- denne her flytter mit logo til midten af menuen fra venstre side af --- */
+  transform: translateX(
+    -50%
+  ); /* --- flytter logo lidt tilbage, så det står præcis i midten af menuen --- */
+  display: flex; /* --- gør det nemmere at placeres og justeres --- */
+  align-items: center;
+}
+.logo-icon {
+  /* --- justere størrelsen på logo --- */
+  width: 90px;
+  height: 90px;
+  cursor: pointer; /*--- musen bliver til en lille hånd når den er over en knap/icon --- */
+}
+
+/* ------ Menuknap, nonti, chat & profil ------ */
+.venstre,
+.hojre {
+  display: flex; /* --- får alle svg ude i siderne til at stå på en række ved siden af hianden i stedet for under hinanden --- */
+  align-items: center;
+  gap: 12px; /* --- mellemrum mellem iconerne --- */
+}
+.menu-icon,
+.icon {
+  /* --- justere størrelsen på de andre svg --- */
+  width: 32px;
+  height: 32px;
+  cursor: pointer; /* --- musen bliver til en lille hånd når den er over en knap/icon  --- */
+}
+/* ------------------------------------------------ MENU POP OP ----------------------------------------------- */
+.popup {
+  position: fixed; /* --- det gør at menuen sidder fast --- */
+  top: 0; /* --- gør så menu-baren kommer helt op i toppen og ikke under menuen øverst--- */
+  left: 0; /* --- gør så menu-baren starter helt fra venstre side--- */
+  width: 0; /* --- menu-baren starter med at være skjult og først kommer frem når man trykker på knappen --- */
+  height: 100%; /* --- gør så menu-baren fylder hele højden på skærmen --- */
+  background-color: #5e7e4d;
+  overflow-x: hidden; /* --- dette skjuler horisontal når man scroler hvis nu bredden ændres --- */
+  z-index: 999; /* --- dette gør det muligt for menu-baren at ligge ovenpå alt indholdet */
+}
+
+.popup:target {
+  /* --- :target gør, at menu-baren vises pågrund af det er “målet” for et link (#id) --- */
+  width: 50%; /* --- gør så menu-baren fylder halvdelen af skærmen --- */
+}
+.popup-indold {
+  padding: 2rem; /* --- afstanden fra kanten til teksten, så den ikke er for tæt på venstre kant --- */
+}
+
+.luk {
+  /* --- alt dette bestemmer placeringen på krydset / lukningen --- */
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.popup-indold ul {
+  list-style: none; /* --- gør så der ikke er fx. bullet points ---*/
+  padding: 0;
+  margin-top: 3rem; /* --- afstanden fra toppen af ---*/
+}
+
+.popup-indold li {
+  margin: 1rem 0; /* --- afstanden mellem hvert punkt/tekst linje i menu-baren --- */
+}
+.popup-indold h2 {
+  color: #adc178;
+  font-size: 2rem;
+}
+.popup-indold a {
+  text-decoration: none; /* --- gør så teksten ikke har en streg under --- */
+  color: #fffce2;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.popup-indold a:hover {
+  text-decoration: underline; /* --- gør så der kommer en streg under når musen er over et punkt i menu-baren --- */
+}
+
+/* ------------------------------------------------ BANNER ----------------------------------------------- */
+.banner {
+  width: 100vw; /* --- gør så banneret fylder hele skærmens bredde --- */
+  margin: 0; /* --- ingen afstand rundt om banneret --- */
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* ------------------------------------------------ MAIN ----------------------------------------------- */
+main {
+  max-width: 1500px; /* --- giver alt mit indhold i main en maksimal bredde - en boks --- */
+  margin: 0 auto; /* --- centrerer hele main indholdet vandret på siden --- */
+  width: 100%;
+}
+/* ------------------------------------------------ FOOTER----------------------------------------------- */
+.footer {
+  display: flex; /* --- putter text elementerne på en række ved siden af hianden --- */
+  justify-content: space-between; /* --- putter lige stor mellemrum mellem text elementerne --- */
+  background: #5e7e4d;
+  color: #fffce2;
+  padding: 40px 80px; /* --- giver luft rundt tingene i boksen - 40 giver luft i top og 80p i siderne --- */
+  margin-top: 60px; /* --- giver et mellemrum mellem sektionen over footeren og footeren --- */
+}
+
+.footer-text h5 {
+  font-size: 1.2rem;
+  margin-bottom: 15px; /* --- mellemrummet mellem overskriften og de punkter der under --- */
+}
+
+.footer-text ul {
+  list-style: none; /* --- gør så der ikke er nogle bullet point for punkterne under overskiften --- */
+}
+
+.footer-text li {
+  margin-bottom: 10px; /* --- mellemrummet mellem alle af punkterne --- */
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------ SIDE 1 - FORSIDE ----------------------------------------------- */
+/* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+
+.sektion_1 {
+  display: flex; /* --- gør så elementer i sektionen er på en række ved siden af hinanden --- */
+  padding: 10px 80px 40px 80px; /* --- det er afstand i sektionen - rækkefølgen:top-højre-bund-venstre --- */
+  gap: 10px; /* --- hvor meget afstand der er mellem cirkelen og teksten ved siden af --- */
+  background: #fffce2;
+}
+
+/* ---------------- Cirklen  -------------- */
+.bruger {
+  background: #adc178;
+  color: #fffce2;
+  border-radius: 50%; /* --- det her gør boksen til en cirkel - 0% = firkant / 50% til 100% = cirkel --- */
+  width: 400px;
+  height: 400px;
+  display: flex; /* --- flex-container: så alt indhold indeni er nemmer et ændre i --- */
+  flex-direction: column; /* --- tingene inden i cirklen kommer lodret ovenpå hinanden i stedet for på en række --- */
+  justify-content: center; /* --- centrer så de ting lodret --- */
+  align-items: center; /* --- centrer alle tingene vandret --- */
+  text-align: center; /* --- centrer alt teksten inde i hvert element --- */
+  margin-top: -90px;
+}
+.bruger-text1 {
+  font-size: 1rem;
+  text-align: center;
+  max-width: 280px; /* --- hvor bred teksten må være --- */
+  margin-bottom: 30px; /* --- afstand fra knapperne - jo højere jo mere afstand og jo længere op kommer denne tekst --- */
+  line-height: 1.3; /* --- linjeafstand--- */
+}
+.brugerbokse {
+  display: flex; /* --- sætter boksene/ knapperne på en række ved siden af hinanden --- */
+  gap: 10px;
+  margin-bottom: 60px;
+}
+
+.opret-knap,
+.login-knap {
+  background: #fffce2;
+  color: #adc178;
+  border: none; /* --- ingen stroke/line/kant på boksene --- */
+  padding: 20px 60px; /* --- justere størrelsen af boksene/knapperne --- */
+  border-radius: 20px; /* --- gør boks/knappens kanter rundere --- */
+  cursor: pointer;
+}
+
+.opret-knap:hover,
+.login-knap:hover {
+  background: #dfe7d4;
+}
+.bruger-text2 {
+  font-size: 1rem;
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.4;
+  margin-top: -35px; /* --- afstanden fra knapperne - så jo mere minus jo tættere på kommer tekst på knapperne --- */
+}
+/* ---------------- tekst ved siden af cirklen -------------- */
+.tekst-container {
+  flex: 1; /* --- gør så denne del fylder resten af rækken i sektionen --- */
+  margin-top: 40px;
+  margin-left: 350px;
+}
+
+.tekst-container h1 {
+  font-size: 1.8rem;
+  color: #5e7e4d;
+  transform: translate(
+    100px,
+    -5px
+  ); /* --- man kan bestemme hvor teksten skal stå 320=mod højre og 0=hvor langt nede på siden--- */
+}
+
+.tekst-container h3 {
+  font-size: 1.2rem;
+  color: #5e7e4d;
+  margin-bottom: 10px;
+  margin-left: 150px;
+}
+
+.tekst-container p {
+  font-size: 1rem;
+  color: #5e7e4d;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  margin-left: -80px;
+  text-align: center;
+}
+
+/* ------------------------------------------------ SEKTION 2 ----------------------------------------------- */
+.sektion_2 {
+  display: grid; /* --- sætter billederne på række ved siden af hinanden --- */
+  grid-template-columns: repeat(
+    7,
+    1fr
+  ); /* gør billederne til liges store koloner --- */
+  width: 100vw; /* --- fylder hele skærmen - vw=viewport width (denne ignorere main reglen og kan godt komme helt ud til siderne --- */
+  position: relative; /* --- gør så det er muligt at flytte sektionen --- */
+  left: 50%;
+  transform: translateX(
+    -50%
+  ); /* --- Får billederne til at være midt på skærmen - ved at flytte dem tilbage halvdelen af sin egen bredde (TROR JEG, Lidt forrvirret) --- */
+  margin-top: -20px;
+}
+
+.sektion_2 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* --- så billedet fylder hele den givende --- */
+  border: 4px solid #adc178; /* --- kanten rundt om billederne --- */
+  border-radius: 6px; /* gør at billederne får mere runde kanter --- */
+}
+/* ------------------------------------------------ SEKTION 3 ----------------------------------------------- */
+.sektion_3 {
+  display: flex; /* --- svg og texten ligger ved siden af hinanden --- */
+  margin: 0px auto; /* --- centrerer denne sektion på siden --- */
+}
+
+.logo-container {
+  flex: 0 0 450px; /* --- en fast bredde på 500px - det første 0 gør at svg ikke vokser selv hvis der er ekstra plads i området - det andet 0 gør at svg ikke bliver mindre selv når der kommer mindre plads --- */
+}
+
+.logo-container img {
+  width: 100%;
+  margin-top: -90px; /* --- sætter svg højre op på siden --- */
+}
+
+.text-container h2 {
+  font-size: 2rem;
+  color: #5e7e4d;
+  text-align: center;
+  margin-top: 50px;
+  padding-bottom: 20px; /* --- afgør mellemrummet mellem h1 og p --- */
+}
+
+.text-container p {
+  font-size: 1rem;
+  color: #5e7e4d;
+  line-height: 1.5;
+  text-align: center;
+}
+/* ------------------------------------------------ SEKTION 4 ----------------------------------------------- */
+.sektion_4 {
+  background: #5e7e4d;
+  padding: 40px 20px; /* --- det er luften inde i den store boks – højden og breden --- */
+  text-align: center;
+  border-radius: 10px;
+  margin-top: -50px;
+}
+
+.sektion_4 h2 {
+  color: #fffce2;
+  font-size: 2rem;
+  margin-bottom: 30px; /* --- det er mellemrummet imellem h2 og billeder --- */
+}
+
+.billede-grid {
+  display: grid; /* --- laver en række af kolonner som står ved siden af hianden --- */
+  grid-template-columns: repeat(
+    3,
+    1fr
+  ); /* --- 3 bestemmer hvor mange kolloner der skal være og 1fr står får "1 fraction" af den tilgængelige plads i boksen - det gør alle 3 billeder lige store --- */
+}
+
+.billede-grid div {
+  position: relative; /* --- så man kan ligge en boks oven på billedet --- */
+  display: flex; /* --- centrerer text og boks  --- */
+  justify-content: center; /* --- denne centrerer også --- */
+}
+
+.billede-grid img {
+  width: 70%; /* --- billedernes bredde --- */
+  height: 200px; /* --- billedernes højde --- */
+  object-fit: cover; /* --- gør så billedet beholcer sin originale form og ikke bliver strukket eller mast --- */
+  border-radius: 7px; /* --- gør at billederne får mere runde kanter --- */
+}
+
+.billede-grid p {
+  position: absolute; /* --- ligger texten ovenpå billederne og boksene --- */
+  bottom: 0; /* --- placere text boksene nederst på billederne --- */
+  width: 70%; /* --- så er boksene den samme bredde som billederne --- */
+  background: #fffce2;
+  color: #5e7e4d;
+  text-align: center;
+  padding: 10px 0; /* --- gør text boksene højere --- */
+  border-radius: 0 0 6px 6px; /* --- gør kun de nederste hjørner runde på textboksnen --- */
+  font-size: 0.9rem;
+}
+.link-side3 {
+  text-decoration: none; /* --- fjerner den understregning der normalt er på links --- */
+  color: #5e7e4d;
+}
+
+/* ------------------------------------------------ SEKTION 5 ----------------------------------------------- */
+.sektion_5 {
+  padding: 30px; /* --- afgør hvor tæt på sektionen over denne --- */
+  text-align: center; /* --- centrere text --- */
+}
+
+.sektion_5 h2 {
+  color: #5e7e4d;
+  font-size: 2rem;
+  margin-bottom: 30px; /* --- mellemrum mellem h2 og p --- */
+}
+
+.sektion_5 p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #5e7e4d;
+  margin-bottom: 20px; /* --- mellemrum mellem p og ul (punkterne) --- */
+  max-width: 800px;
+  margin-left: auto; /* --- centrere texten --- */
+  margin-right: auto; /* centrere også texten (tilsammen gør de det) forsår ikke lige hvorfor text-align:center ikke virkede her --- */
+}
+
+.sektion_5 ul {
+  list-style-type: disc; /* --- lave de runde bullet points --- */
+  margin-bottom: 20px; /* --- mellemrummet under ul og ned p --- */
+  display: inline-block; /* --- centrerer ul --- */
+  text-align: left; /* --- gør bullets points er centret og på linje og sætter dem helt foran texten --- */
+}
+
+.sektion_5 li {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 10px; /* --- afstanden mellem de forskellige punkter/linjer i ul --- */
+  color: #5e7e4d;
+}
+/* ------------------------------------------------ SEKTION 6 ----------------------------------------------- */
+.sektion_6 {
+  background: #adc178;
+  padding: 20px 20px; /* ---- luft i boksen - første er luft i top og anden er i siderne inde i boksen  ---- */
+}
+
+.sektion_6 h2 {
+  color: #fffce2;
+  font-size: 2rem;
+  margin-bottom: 40px; /* ---- mellemrummet fra h2 til billederne --- */
+  text-align: center;
+}
+
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    5,
+    1fr
+  ); /* --- 5 billeder på en række  der fylder lige meget --- */
+  gap: 20px; /* --- mellemrummet mellem alle billederne --- */
+}
+
+.kategori-grid div {
+  position: relative; /* --- så det er muligt at placere text boks ovenpå billedet --- */
+}
+
+.kategori-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; /* --- så billeder beholder deres originale størrelser --- */
+  border-radius: 7px; /* --- gør at billederne får mere runde kanter --- */
+}
+
+.kategori-grid p {
+  position: absolute; /* --- så text kan ligge ovenpå billeder og bokse --- */
+  bottom: 0; /* --- så text boks er nederst på billedet --- */
+  width: 100%;
+  background: #fffce2;
+  color: #adc178;
+  text-align: center;
+  padding: 10px 0; /* --- gør boksene højere --- */
+  border-radius: 0 0 6px 6px; /* --- gør kun det nedereste af textboks hjørner runde --- */
+  font-size: 0.9rem;
+}
+/* ------------------------------------------------ SIDE 2 - BEGIVENHEDSSIDE ----------------------------------------------- */
+/* ------------------------------------------------ ØVERST ----------------------------------------------- */
+.side2-h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #5e7e4d;
+}
+
+.side2-p {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  color: #5e7e4d;
+}
+/* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+.sektion_2-1 {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 40px;
+}
+
+.knap-boks {
+  background-color: #fffce2;
+  color: #5e7e4d;
+  border: 2px solid #5e7e4d;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.knap-boks:hover {
+  background-color: #5e7e4d;
+  color: #fffce2;
+}
+.kategori {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 10px 0 30px 0;
+}
+
+.kategori-boks {
+  background-color: #5e7e4d;
+  color: #5e7e4d;
+  border-radius: 10px;
+  padding: 14px 35px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.kategori-boks p {
+  color: #fffce2;
+  font-size: 1.1rem;
+}
+
+.kategori-boks:hover {
+  background-color: #5e7e4d;
+  color: #fffce2;
+}
+/* ------------------------------------------------ SEKTION 2 -  BEGIVENHEDS BOKSE ----------------------------------------------- */
+.billede-side img {
+  width: 450px;
+  height: 350px;
+  border-radius: 10px;
+  object-fit: cover; /* --- så billedet ikke mister sin originale størrelse ---*/
+}
+.tekst-side {
+  display: flex; /* --- centrer text --- */
+  flex-direction: column; /* --- tingene ligger under hianden --- */
+  align-items: center; /* centrerer horisontalt i venstre halvdel */
+  text-align: center; /* --- tekst i boksen er centreret ---  */
+  gap: 8px;
+  margin-top: 20px;
+}
+.tekst-side h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fffce2;
+}
+.tekst-side p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #fffce2;
+}
+
+/* -------------------- lysegrønne bokse -------------------- */
+.begivenhed-boks_lys {
+  display: flex;
+  background-color: #adc178;
+  border-radius: 15px;
+  padding: 40px;
+  gap: 20px;
+  max-width: 900px;
+  margin: 40px auto; /* --- centrerer boksen --- */
+  text-align: left;
+}
+.lille-boks_lys {
+  background-color: #fffce2;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+.lille-boks_lys p {
+  color: #adc178;
+}
+.lille-knap_lys {
+  background-color: #fffce2;
+  color: #adc178;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lille-knap_lys:hover {
+  background-color: #4c653d;
+}
+
+/* -------------------- mørkegrønne bokse -------------------- */
+.begivenhed-boks_dark {
+  display: flex;
+  background-color: #5e7e4d;
+  border-radius: 15px;
+  padding: 40px;
+  gap: 20px;
+  max-width: 900px;
+  margin: 40px auto;
+  text-align: left;
+}
+.lille-boks_dark {
+  background-color: #fffce2;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+.lille-boks_dark p {
+  color: #5e7e4d;
+}
+.lille-knap_dark {
+  background-color: #fffce2;
+  color: #5e7e4d;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.lille-knap_dark:hover {
+  background-color: #adc178;
+}
+/* ------------------------------------------------ SIDE 3 - YOGA ----------------------------------------------- */
+/* ------------------------------------------------ SEKTION 1 ----------------------------------------------- */
+.sektion_3_1 {
+  display: flex;
+  padding: 0 80px 0 80px;
+  gap: 40px;
+  background: #fffce2;
+  align-items: center;
+}
+
+.yoga-billede {
+  flex-shrink: 0; /* --- gør så min svg ikke mister sin originale form --- */
+  display: flex;
+  justify-content: flex-start; /* --- starter i venstre side --- */
+  align-items: center;
+}
+
+.tekst-container2 {
+  flex: 1; /* --- teksten fylder resten af rækken --- */
+  margin-top: 40px;
+}
+
+.tekst-container2 h1 {
+  font-size: 2.5rem;
+  color: #5e7e4d;
+  transform: translate(
+    380px,
+    0px
+  ); /* --- man kan bestemme hvor teksten skal stå --- */
+}
+
+.tekst-container2 p:first-of-type {
+  font-size: 1.2rem;
+  color: #5e7e4d;
+  transform: translate(320px, 0px);
+  margin-bottom: 10px; /* --- mellemrummet mellem denne tekst og næste --- */
+}
+
+.tekst-container2 p:last-of-type {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #5e7e4d;
+  text-align: center;
+}
+.klik {
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 20px 0 10px 0;
+  color: #5e7e4d;
+}
+
+.meld-til {
+  display: block;
+  margin: 0 auto 30px auto;
+  padding: 12px 30px;
+  background-color: #5e7e4d;
+  color: #fffce2;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.meld-til:hover {
+  background-color: #4c653d;
+}
+/* ------------------------------------------------ Info boks ----------------------------------------------- */
+.info-boks {
+  background-color: #adc178;
+  border-radius: 10px;
+  padding: 20px 50px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 50px auto;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 1.15rem;
+  color: #fffce2;
+  margin-bottom: 70px;
+}
+
+.info-boks .tidspunkt {
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+}
+/* ------------------------------------------------ Gratis ----------------------------------------------- */
+.info-boks + h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #5e7e4d;
+  margin: 20px 0 40px 0;
+  font-weight: bold;
+}
+/* ------------------------------------------------ SEKTION 2 ----------------------------------------------- */
+.sektion_3_2 {
+  display: flex;
+  gap: 30px;
+  padding: 10px 80px;
+  justify-content: center;
+}
+
+.left-box,
+.right-box {
+  flex: 1; /* --- boksene fylder lige meget --- */
+  background-color: #5e7e4d;
+  color: #fffce2;
+  border-radius: 15px;
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.left-box h3,
+.right-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.left-box ul,
+.right-box ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.left-box ul li,
+.right-box ul li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+/* ------------------------------------------------ chat ----------------------------------------------- */
+.chat {
+  text-align: center;
+  margin: 30px 80px;
+}
+
+.chat h3 {
+  font-size: 1.3rem;
+  color: #5e7e4d;
+  margin-bottom: 10px;
+}
+
+.chat p {
+  font-size: 1rem;
+  color: #5e7e4d;
+  line-height: 1.5;
+}
+.chat-knapper {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0 40px 0;
+}
+
+.chat-knapper button {
+  background-color: #5e7e4d;
+  color: #fffce2;
+  border: none;
+  border-radius: 12px;
+  padding: 18px 36px; /* --- størrelse på knapperne --- */
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.chat-knapper button:hover {
+  background-color: #4c653d;
+}
